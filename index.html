@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mentoria 40 Dias — Câmara de Goiânia | Nota11</title>
+
+  <!-- Fonte (opcional) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e5e7eb;
+
+      --primary: #6d28d9;   /* roxo */
+      --primary2: #8b5cf6;  /* roxo claro */
+      --soft: #f5f3ff;      /* roxo bem claro */
+      --soft2:#faf7ff;
+
+      --shadow: 0 10px 30px rgba(2,6,23,.10);
+      --shadowHover: 0 18px 55px rgba(2,6,23,.16);
+      --radius: 18px;
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x:hidden;
+    }
+
+    /* Fundo sutil (branco + brilho roxo) */
+    body::before{
+      content:"";
+      position: fixed;
+      inset: -20% -20% auto auto;
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle at 30% 30%, rgba(109,40,217,.18), rgba(139,92,246,.08), transparent 65%);
+      filter: blur(2px);
+      z-index:-1;
+    }
+    body::after{
+      content:"";
+      position: fixed;
+      inset: auto auto -25% -25%;
+      width: 620px;
+      height: 620px;
+      background: radial-gradient(circle at 60% 60%, rgba(109,40,217,.14), rgba(139,92,246,.06), transparent 62%);
+      filter: blur(2px);
+      z-index:-1;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    .wrap{
+      width: min(1100px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 36px 0 72px;
+    }
+
+    /* Header / Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 900px){
+      .hero{ grid-template-columns: 1fr; }
+    }
+
+    .heroCard{
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #ffffff, var(--soft2));
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .badgeRow{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 0;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 12px;
+      background: var(--soft);
+      border: 1px solid rgba(109,40,217,.14);
+      border-radius: 999px;
+      font-size: 13px;
+      color: #2e1065;
+      font-weight: 600;
+    }
+    .dot{
+      width: 8px; height: 8px; border-radius: 999px;
+      background: var(--primary);
+      box-shadow: 0 0 0 3px rgba(109,40,217,.12);
+    }
+
+    h1{
+      margin: 0 0 8px;
+      font-size: 34px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .sub{
+      margin:0;
+      color: var(--muted);
+      font-size: 15.5px;
+      max-width: 60ch;
+    }
+
+    .sideCard{
+      border: 1px solid rgba(109,40,217,.18);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(109,40,217,.10), rgba(139,92,246,.06), #fff 60%);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .kpiTitle{
+      font-size: 13px;
+      color: #2e1065;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-weight: 800;
+      margin: 0 0 10px;
+    }
+    .kpi{
+      display:grid;
+      gap: 10px;
+    }
+    .kpiItem{
+      display:flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(109,40,217,.14);
+      border-radius: 14px;
+    }
+    .kpiItem strong{
+      color: #1f2937;
+      font-weight: 800;
+    }
+    .kpiItem span{
+      color: #2e1065;
+      font-weight: 700;
+    }
+
+    /* Seções */
+    .section{
+      margin-top: 20px;
+      padding-top: 6px;
+    }
+    .sectionTitle{
+      display:flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0 12px;
+    }
+    .bar{
+      width: 10px;
+      height: 26px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--primary), var(--primary2));
+      box-shadow: 0 10px 25px rgba(109,40,217,.25);
+    }
+    h2{
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    .hint{
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Cards e hover “subindo” */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 900px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .card:hover{
+      transform: translateY(-6px);
+      box-shadow: var(--shadowHover);
+      border-color: rgba(109,40,217,.20);
+    }
+    .card h3{
+      margin: 0 0 10px;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .list{
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text);
+    }
+    .list li{
+      margin: 8px 0;
+      color: #111827;
+    }
+    .list li small{
+      color: var(--muted);
+    }
+    .pill{
+      display:inline-block;
+      margin-top: 10px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid rgba(109,40,217,.14);
+      color:#2e1065;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    /* Tabela 5W2H */
+    .tableCard{
+      background:#fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .tableCard:hover{
+      transform: translateY(-6px);
+      box-shadow: var(--shadowHover);
+      border-color: rgba(109,40,217,.20);
+    }
+    .tableHeader{
+      padding: 14px 16px;
+      background: linear-gradient(90deg, rgba(109,40,217,.12), rgba(139,92,246,.06), #fff);
+      border-bottom: 1px solid var(--border);
+    }
+    .tableHeader strong{
+      font-size: 14px;
+      color: #2e1065;
+    }
+    .tableHeader span{
+      display:block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .tableWrap{
+      overflow-x: auto;
+    }
+    table{
+      width:100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+    th, td{
+      padding: 14px 16px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    th{
+      text-align: left;
+      background: #fff;
+      color: #2e1065;
+      font-weight: 800;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    td:first-child{
+      width: 220px;
+      font-weight: 800;
+      color: #1f2937;
+      white-space: nowrap;
+    }
+    tr:hover td{
+      background: var(--soft2);
+    }
+
+    /* Rodapé */
+    .footer{
+      margin-top: 26px;
+      padding-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+    .accent{
+      color: var(--primary);
+      font-weight: 800;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Apresentação do projeto">
+      <div class="heroCard">
+        <h1>5W2H — Mentoria de 40 dias (Câmara de Goiânia)</h1>
+        <p class="sub">
+          Proposta de comunidade e mentoria intensiva para execução mensurável, revisão extrema e ganho
+          de performance por simulados e ciclos de estudo ativo.
+        </p>
+
+        <div class="badgeRow" aria-label="Destaques do programa">
+          <span class="badge"><span class="dot"></span> 40 dias (D-40 até a prova)</span>
+          <span class="badge"><span class="dot"></span> 2 simulados/semana</span>
+          <span class="badge"><span class="dot"></span> 1 meet/semana</span>
+          <span class="badge"><span class="dot"></span> Pareto + Pomodoro + Ciclagem</span>
+        </div>
+      </div>
+
+      <aside class="sideCard" aria-label="Resumo executivo">
+        <p class="kpiTitle">Resumo executivo</p>
+        <div class="kpi">
+          <div class="kpiItem"><strong>Público</strong><span>Iniciante / Intermediário</span></div>
+          <div class="kpiItem"><strong>Método</strong><span>Trilhas + Revisões Extremas</span></div>
+          <div class="kpiItem"><strong>Controle</strong><span>Métricas + Feedback</span></div>
+          <div class="kpiItem"><strong>Entrega</strong><span>~10–12 simulados</span></div>
+        </div>
+        <span class="pill">Landing Page interna — avaliação do time Nota11</span>
+      </aside>
+    </section>
+
+    <!-- 5W2H TABLE -->
+    <section class="section" aria-label="Tabela 5W2H">
+      <div class="sectionTitle">
+        <div class="bar"></div>
+        <div>
+          <h2>Estrutura 5W2H</h2>
+          <p class="hint">Visão objetiva do projeto em um único quadro.</p>
+        </div>
+      </div>
+
+      <div class="tableCard">
+        <div class="tableHeader">
+          <strong>5W2H</strong>
+          <span>Estrutura objetiva</span>
+        </div>
+        <div class="tableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>5W2H</th>
+                <th>Estrutura objetiva</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>What (O quê)</td>
+                <td>
+                  Comunidade + mentoria intensiva de 40 dias para alunos iniciante e intermediário,
+                  usando trilhas de Flashcards Nota11, revisões extremas (ciclagem + Pareto + Pomodoro)
+                  e 2 simulados por semana, com monitoramento de desempenho e 1 encontro semanal de dúvidas.
+                </td>
+              </tr>
+              <tr>
+                <td>Why (Por quê)</td>
+                <td>
+                  Concurso exige ritmo, repetição inteligente e prova. A proposta é transformar dispersão em
+                  execução mensurável, acelerar retenção e aumentar acerto em simulado (proxy de aprovação).
+                  40 dias é curto e puxado: o diferencial é método + cobrança + feedback.
+                </td>
+              </tr>
+              <tr>
+                <td>Who (Quem)</td>
+                <td>
+                  Você (mentor/gestor do programa); alunos (iniciante/intermediário); 1 apoio operacional opcional
+                  (atendimento, listas, check-ins); 1 revisor/curador opcional (para lapidar materiais gerados por IA
+                  e evitar erros).
+                </td>
+              </tr>
+              <tr>
+                <td>Where (Onde)</td>
+                <td>
+                  Online: comunidade (WhatsApp/Telegram/Discord), Meet semanal, Nota11 (flashcards e trilhas),
+                  dashboard (Notion/Sheets) para métricas, repositório (Drive) para PDFs/resumos/simulados.
+                </td>
+              </tr>
+              <tr>
+                <td>When (Quando)</td>
+                <td>
+                  D-40 até a prova. Cadência: segunda a sábado (execução) + domingo (revisão/ajuste).
+                  Meet 1x/semana. 2 simulados/semana (ex.: quarta + sábado). Check-in diário curto.
+                </td>
+              </tr>
+              <tr>
+                <td>How (Como)</td>
+                <td>
+                  1) Diagnóstico inicial (mini simulado + nivelamento). 2) Trilhas Pareto (20% que mais cai).
+                  3) Pomodoro com metas diárias (flashcards + questões). 4) Ciclagem do conteúdo (não “terminar matéria”:
+                  rodar e revisar). 5) Revisões extremas (24h, 7d, 15d, véspera). 6) Simulados com correção guiada
+                  (erro → causa → contra-medida → revisão). 7) Comunidade com regra: foco total, sem ruído.
+                </td>
+              </tr>
+              <tr>
+                <td>How much (Quanto)</td>
+                <td>
+                  Recursos: plataforma (Nota11), reuniões (Meet), comunidade, planilhas/dash. Carga do mentor (estimativa):
+                  1 meet/semana (60–90min) + 2 simulados/semana (correção/relatório) + check-ins e ajustes (30–60min/dia).
+                  Entrega prevista: ~10–12 simulados em 40 dias, + trilhas + revisões + relatórios. Custos variáveis:
+                  ferramenta, apoio, designer/revisor (se houver).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPERAÇÃO DO PROGRAMA -->
+    <section class="section" aria-label="Operação do programa">
+      <div class="sectionTitle">
+        <div class="bar"></div>
+        <div>
+          <h2>Operação do programa (para funcionar de verdade)</h2>
+          <p class="hint">O que precisa existir para não virar “grupo genérico”.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Entregáveis mínimos (não-negociáveis)</h3>
+          <ul class="list">
+            <li>Trilha 80/20 por disciplina/tópico (flashcards + lista de questões).</li>
+            <li>Calendário de 40 dias com metas diárias (padrão de execução).</li>
+            <li>2 simulados/semana com: gabarito, índice de acerto por tema e “top erros”.</li>
+            <li>Relatório semanal individual (curto): acertos, constância, temas críticos, plano da semana.</li>
+            <li>Meet semanal com pauta fixa: 30% dúvidas, 70% correção de padrões de erro.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Métricas de controle (simples e brutais)</h3>
+          <ul class="list">
+            <li><strong>Constância:</strong> dias cumpridos / 40.</li>
+            <li><strong>Volume:</strong> flashcards/dia + questões/dia.</li>
+            <li><strong>Precisão:</strong> acerto por tema (não só geral).</li>
+            <li><strong>Velocidade:</strong> tempo por questão + tempo por bloco.</li>
+            <li><strong>Erro reincidente:</strong> mesmo assunto errando 2–3x (vira prioridade Pareto).</li>
+          </ul>
+          <span class="pill">Sem métrica, não existe gestão.</span>
+        </div>
+
+        <div class="card">
+          <h3>Regras da comunidade (para não virar grupo morto)</h3>
+          <ul class="list">
+            <li>Só um objetivo: prova.</li>
+            <li>Check-in diário (2 linhas): “feito / não feito / trava”.</li>
+            <li>Sem conversa paralela (off-topic separado ou corta).</li>
+            <li>Quem some 48h recebe cobrança e plano de retomada.</li>
+          </ul>
+          <span class="pill">Ritual + regra = cultura.</span>
+        </div>
+
+        <div class="card">
+          <h3>Nota de realidade (importante)</h3>
+          <ul class="list">
+            <li>40 dias é curto e puxado: exige <strong>execução diária</strong>.</li>
+            <li>Material por IA precisa de <strong>revisão mínima</strong> para não gerar ruído.</li>
+            <li>Simulado sem pós-correção vira placebo: o ganho vem da <strong>contra-medida</strong>.</li>
+          </ul>
+          <span class="pill">Alta performance sem caos.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EFEITOS: IMAGEM -->
+    <section class="section" aria-label="Efeitos na imagem do Nota11">
+      <div class="sectionTitle">
+        <div class="bar"></div>
+        <div>
+          <h2>Efeitos na imagem do Nota11</h2>
+          <p class="hint">Para avaliação interna do projeto (marca, conversão, retenção).</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>1) Autoridade e confiança (↑ conversão)</h3>
+          <ul class="list">
+            <li>Você deixa de ser “um app de flashcards” e vira <strong>método + resultados + gente real</strong>.</li>
+            <li>Prova social forte: depoimentos, evolução em simulados, histórias de consistência.</li>
+            <li><strong>Risco:</strong> prometer aprovação.</li>
+            <li><strong>Mitigação:</strong> promessa correta: processo, consistência, performance medida.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>2) Diferenciação (↑ valor percebido)</h3>
+          <ul class="list">
+            <li>Concorrentes vendem conteúdo; poucos vendem <strong>ambiente de execução</strong>.</li>
+            <li>O produto vira “plataforma + comunidade”, elevando ticket e LTV.</li>
+            <li><strong>Risco:</strong> virar “grupo de Telegram genérico”.</li>
+            <li><strong>Mitigação:</strong> cultura com regras claras + rituais + metas.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>3) Reputação de alta performance (↑ retenção, ↑ boca a boca)</h3>
+          <ul class="list">
+            <li>Mercado associa a: seriedade, método, cobrança justa, organização.</li>
+            <li>Gera “efeito ímã” para alunos comprometidos.</li>
+            <li><strong>Risco:</strong> reputação de “tóxico/pressão exagerada”.</li>
+            <li><strong>Mitigação:</strong> alta performance com humanidade (meta ambiciosa + suporte + saúde).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>4) Conteúdo vivo e UGC (↑ alcance orgânico)</h3>
+          <ul class="list">
+            <li>Prints de evolução, resumos, erros clássicos, “antes/depois” do simulado.</li>
+            <li>Combustível de conteúdo para Instagram/WhatsApp.</li>
+            <li><strong>Risco:</strong> vazamento/pirataria de materiais.</li>
+            <li><strong>Mitigação:</strong> regras, marca d’água, acesso por assinatura, releases por lote.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EFEITOS: CULTURA -->
+    <section class="section" aria-label="Efeitos na cultura comunitária">
+      <div class="sectionTitle">
+        <div class="bar"></div>
+        <div>
+          <h2>Efeitos na cultura comunitária (o que nasce de verdade)</h2>
+          <p class="hint">O que a comunidade cria no comportamento do aluno.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>1) Identidade e pertencimento (↑ constância)</h3>
+          <ul class="list">
+            <li>Pessoas sustentam rotina quando pertencem a um grupo com linguagem e rituais.</li>
+            <li>Cultura vira: <strong>“aqui a gente executa”</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>2) Normalização do estudo ativo (↑ aprendizagem real)</h3>
+          <ul class="list">
+            <li>Errar em simulado vira padrão: erro → causa → contra-medida → revisão.</li>
+            <li>Reduz autoengano (“estudei, mas não medi”).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>3) Padrão de responsabilidade (accountability)</h3>
+          <ul class="list">
+            <li>Check-ins, metas, ranking por consistência (não só por acerto), feedback curto.</li>
+            <li>Resultado: menos abandono.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>4) Efeito “cadência” (a comunidade puxa)</h3>
+          <ul class="list">
+            <li>O aluno fraco melhora por osmose: vê a rotina, copia a estrutura, entra no ritmo.</li>
+            <li><strong>Risco cultural:</strong> panelinhas, competição burra, humilhação por performance.</li>
+            <li><strong>Mitigação:</strong> respeito + foco + melhoria individual.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- RISCOS E PREVENÇÃO + PILARES -->
+    <section class="section" aria-label="Riscos e prevenção">
+      <div class="sectionTitle">
+        <div class="bar"></div>
+        <div>
+          <h2>Riscos que detonam marca e comunidade (e como prevenir)</h2>
+          <p class="hint">Checklist de prevenção para execução segura e escalável.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Riscos + prevenção</h3>
+          <ul class="list">
+            <li>
+              <strong>Toxicidade/ego/ostentação de acerto</strong><br/>
+              <small>Regra: ranking prioriza consistência + evolução, não “gênio do dia”.</small>
+            </li>
+            <li>
+              <strong>Desinformação (especialmente com material por IA)</strong><br/>
+              <small>Regra: “conteúdo oficial” passa por revisão mínima e tem versão/atualização.</small>
+            </li>
+            <li>
+              <strong>Ruído e dispersão</strong><br/>
+              <small>Canais limitados: dúvidas, execução, avisos, simulados, vitórias. Off-topic separado ou inexistente.</small>
+            </li>
+            <li>
+              <strong>Dependência do mentor (gargalo)</strong><br/>
+              <small>Forma líderes: “monitores da semana”, plantões rotativos, templates de correção.</small>
+            </li>
+            <li>
+              <strong>Cultura de burnout</strong><br/>
+              <small>Regra: intensidade com método (pomodoro + pausas) e ajuste por desempenho.</small>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Como desenhar a cultura (pilares práticos)</h3>
+          <ul class="list">
+            <li><strong>Pilar 1:</strong> Execução mensurável (todo dia tem meta pequena cumprida)</li>
+            <li><strong>Pilar 2:</strong> Revisão extrema (24h/7d/15d/véspera)</li>
+            <li><strong>Pilar 3:</strong> Erro é ouro (sem vergonha, com correção técnica)</li>
+            <li><strong>Pilar 4:</strong> Pareto sem dó (corta perfumaria)</li>
+            <li><strong>Pilar 5:</strong> Respeito e foco (zero humilhação, zero caos)</li>
+          </ul>
+          <span class="pill">Cultura é design, não sorte.</span>
+        </div>
+      </div>
+
+      <div class="footer">
+        Documento interno para avaliação. Destaque: <span class="accent">sem métrica e pós-correção, não há ganho real</span>.
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
